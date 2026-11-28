@@ -1,0 +1,24 @@
+{
+  "name": "PAST Qwen2.5-VL-7B",
+  "base": "base",
+  "adapter": "adapter",
+  "base_repository": "Qwen/Qwen2.5-VL-7B-Instruct",
+  "readiness_threshold": 0.93,
+  "threshold_scope": "Fixed red/blue/wait prompt on the paired CATER calibration split only",
+  "processor_fps": 2.0,
+  "max_frames": 32,
+  "frame_policy": "recent_plus",
+  "checkpoint_run": "qwen2_5_vl_7b_benchshort_old1024_mixed_s17_f32_steps552",
+  "adapter_weights_sha256": "6eb0dd9760611112f616c01181a049226c8763372c9614f44826a53ee90ee325",
+  "training_provenance": {
+    "kind": "existing_mixed_training_checkpoint",
+    "synthetic_qa": 1344,
+    "benchmark_training_examples": 1659,
+    "controlled_synthetic_prefixes": 1024,
+    "total_examples": 4027,
+    "steps": 552,
+    "seed": 17,
+    "release_trainer_reproduces_this_checkpoint": false,
+    "release_trainer_data": "synthetic training examples only"
+  }
+}
