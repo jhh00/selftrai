@@ -2,7 +2,7 @@
 
 **Prefix-Aligned Self-Training for Streaming Video Question Answering**
 
-This repository contains the PAST training and inference source code and configuration files. The paper, model weights, and training dataset are not included.
+This archive contains the supplementary paper, training and inference code, and the 3B LoRA adapter.
 
 ## Setup
 
@@ -34,24 +34,22 @@ For an existing local model, add `--base /path/to/base` to the commands below.
 
 ## Inference
 
-No adapter weights are included in this repository. Pass a compatible adapter directory with `--adapter /path/to/adapter` for inference. For a newly trained readiness adapter, also pass a calibration `--threshold` value.
+The examples below use the included 3B LoRA adapter.
 
 Video question answering:
 
 ```bash
 python infer.py --model 3b --mode qa \
-  --adapter /path/to/adapter \
   --video /path/to/video.mp4 \
   --prompt 'Describe the visible action.' \
   --query-time 10 --max-new-tokens 64 \
   --output outputs/answer.jsonl
 ```
 
-For the red/blue/wait task, the threshold stored in the 3B configuration corresponds to the paper checkpoint; calibrate a threshold for any other adapter.
+For the red/blue/wait task, the inference script loads the calibrated threshold from the 3B model configuration.
 
 ```bash
 python infer.py --model 3b --mode readiness --stream \
-  --adapter /path/to/adapter --threshold 0.9 \
   --video /path/to/video.mp4 \
   --output outputs/readiness.jsonl
 ```
