@@ -1,7 +1,5 @@
 # PAST — Anonymous Review Code
 
-**Prefix-Aligned Self-Training for Streaming Video Question Answering**
-
 This archive contains the supplementary paper, training and inference code, and the 3B LoRA adapter.
 
 ## Setup
